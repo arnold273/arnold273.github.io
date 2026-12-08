@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- EXISTING_METADATA -->
+  <style>
+    :root {
+      --paper: #faf9f5;
+      --ink: #232e29;
+      --body: #38433d;
+      --green: #295640;
+      --muted: #58645c;
+      --line: #d2d7cd;
+      --sage: #eaf0e5;
+      --ochre: #a66d27;
+      --serif: "Baskervville", "Baskerville Old Face", Baskerville, "Palatino Linotype", Georgia, serif;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--body);
+      font: 1.025rem/1.65 var(--sans);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--green); text-decoration-color: #8d9f90; text-underline-offset: .18em; }
+    a:hover { color: #123b27; text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .shell { width: min(69rem, calc(100% - 6rem)); margin-inline: auto; }
+    h1, h2, h3 { margin: 0; color: var(--ink); font-family: var(--serif); font-weight: 400; line-height: 1.12; }
+    h1 { font-size: clamp(3.5rem, 6.7vw, 5.8rem); letter-spacing: -.048em; }
+    h2 { font-size: clamp(2.05rem, 3vw, 2.65rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.55rem; letter-spacing: -.02em; }
+    p { margin: 0 0 1em; }
+    p:last-child { margin-bottom: 0; }
+    .skip-link { position: absolute; left: 1rem; top: -6rem; z-index: 2; background: var(--paper); padding: .6rem 1rem; }
+    .skip-link:focus { top: .5rem; }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .shell, .identity, .nav { display: flex; align-items: center; }
+    .masthead .shell { min-height: 5.15rem; justify-content: space-between; gap: 2rem; }
+    .identity { color: var(--ink); gap: .65rem; text-decoration: none; font: 1.5rem/1.2 var(--serif); letter-spacing: -.03em; }
+    .identity svg { width: 2rem; height: 2rem; color: var(--green); }
+    .nav { gap: clamp(1rem, 2.8vw, 2.3rem); }
+    .nav a { padding: .5rem 0; position: relative; font-size: .96rem; color: var(--muted); text-decoration: none; }
+    .nav a[aria-current], .nav a:hover { color: var(--green); }
+    .nav a[aria-current] { font-weight: 600; }
+    .nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: .08rem; height: 2px; background: var(--green); }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 32%); align-items: center; gap: 5%; padding: clamp(2.65rem, 5.6vw, 5rem) 0; }
+    .field { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.2rem; font: 600 .73rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+    .field::before { content: ""; width: 1.85rem; height: 2px; background: var(--ochre); }
+    .intro-text { max-width: 35rem; margin: 1.15rem 0 1.65rem; font-size: clamp(1.1rem, 1.7vw, 1.34rem); line-height: 1.55; }
+    .actions { display: flex; gap: 1.55rem; align-items: center; font-weight: 600; font-size: .95rem; }
+    .actions a { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; min-height: 2.75rem; }
+    .actions .primary { border-radius: 3px; background: var(--green); padding: .52rem 1.1rem; color: white; }
+    .actions .primary:hover { background: #193d2c; }
+    .actions .secondary:hover { text-decoration: underline; }
+    .arrow { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .portrait {
+      position: relative; isolation: isolate; display: grid; place-items: center; margin: 0; aspect-ratio: 1.16;
+      background-color: #e9eee5;
+      background-image: radial-gradient(#b7c3b3 .8px, transparent .9px);
+      background-size: 12px 12px; background-position: center; overflow: hidden;
+    }
+    .portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .portrait img { width: 59%; border: 5px solid var(--paper); box-shadow: 0 2px 9px #273e2c22; }
+    .home-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%); gap: 5%; border-top: 1px solid var(--line); padding: 2.4rem 0 2.8rem; }
+    .home-columns h2, .funding h2 { margin-bottom: 1rem; }
+    .prose { max-width: 42rem; }
+    .prose section + section, .side section + section { margin-top: 2.3rem; }
+    .side { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 3vw, 2.75rem); }
+    .side h2 { font-size: 1.9rem; }
+    address { font-style: normal; }
+    dl, dd { margin: 0; }
+    dt { color: var(--muted); font-weight: 600; font-size: .83rem; margin: 1rem 0 .12rem; }
+    .side dd, .side p { font-size: 1rem; }
+    .side section + section { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+    .funding { border-top: 1px solid var(--line); padding: 2.3rem 0 2.7rem; }
+    .funding h2 { font-size: 2rem; }
+    .home-logos { display: flex; align-items: center; gap: clamp(1.3rem, 4vw, 3.3rem); flex-wrap: wrap; margin-top: 1.5rem; }
+    .home-logos a { display: inline-block; }
+    .logo-cs-ai { background: #004128; padding: 8px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); }
+    footer .shell { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem 1.5rem; flex-wrap: wrap; padding-block: 1.3rem 2rem; font-size: .84rem; }
+    .page { padding: clamp(2.5rem, 5vw, 4.5rem) 0 3.5rem; }
+    .page h1 { font-size: clamp(3rem, 5.5vw, 4.6rem); }
+    .page-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
+    .resources { display: flex; gap: 1.4rem; font-size: .95rem; }
+    .page-intro { margin: 1.5rem 0; max-width: 46rem; }
+    .archive { max-width: 57rem; margin: 0; padding-left: 2.4rem; }
+    .archive > li { padding: 1.35rem 0 1.4rem .6rem; border-bottom: 1px solid var(--line); font-size: .99rem; line-height: 1.6; overflow-wrap: break-word; }
+    .archive > li::marker { color: var(--muted); font: .88rem var(--sans); font-variant-numeric: tabular-nums; }
+    .archive > li > b:first-child { font: 400 clamp(1.35rem, 2.1vw, 1.65rem)/1.23 var(--serif); letter-spacing: -.014em; color: var(--ink); }
+    .archive font[color] { color: #875224; }
+    .abstract-toggle { background: none; border: none; font: inherit; color: var(--green); padding: .16rem 0; cursor: pointer; }
+    .abstract-toggle::before { content: "+"; display: inline-block; width: .95rem; text-align: left; }
+    .abstract-toggle[aria-expanded=true]::before { content: "−"; }
+    .abstract-toggle:hover .abstract-label { text-decoration: underline; }
+    .paper-abstract { margin-top: .8rem; padding: 1rem 1.25rem; background: #eff2eb; border-left: 2px solid #8aa38c; overflow-x: auto; }
+    .theses { margin-top: 2.25rem; }
+    .theses ul { padding: 0; list-style: none; }
+    .theses li { margin-top: 1rem; }
+    .team-group { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; border-top: 1px solid var(--line); padding: 1.3rem 0; max-width: 48rem; }
+    .team-group h2 { font-size: 1.55rem; }
+    .team-group ul { padding: 0; margin: 0; list-style: none; }
+    .team-group li + li { margin-top: .35rem; }
+    .years { color: var(--muted); margin-left: .35em; font-size: .91em; }
+    .family-photos { display: grid; grid-template-columns: 2.25fr 1fr; gap: 1.25rem; align-items: start; }
+    main > section { scroll-margin-top: 7rem; }
+    #contact { scroll-margin-top: 1rem; }
+    @media (max-width: 52rem) {
+      .shell { width: calc(100% - 3.5rem); }
+      .masthead .shell { gap: 1rem; }
+      .nav { gap: 1.1rem; }
+      .intro { grid-template-columns: minmax(0, 1fr) 32%; }
+      .intro h1 { font-size: clamp(3rem, 7.6vw, 4.4rem); }
+      .home-columns { grid-template-columns: minmax(0, 1fr) 33%; gap: 4%; }
+    }
+    @media (max-width: 40rem) {
+      .shell { width: calc(100% - 2.5rem); }
+      .masthead .shell { flex-direction: column; align-items: flex-start; gap: .45rem; padding: .9rem 0 .48rem; }
+      .identity { font-size: 1.35rem; }
+      .identity svg { width: 1.65rem; height: 1.65rem; }
+      .nav { width: 100%; max-width: 28rem; justify-content: space-between; gap: .3rem; }
+      .nav a { font-size: .88rem; }
+      .intro { grid-template-columns: minmax(0, 1fr) auto; gap: .9rem; padding: 2rem 0; }
+      .intro-copy { display: contents; }
+      .intro-title { grid-column: 1; grid-row: 1; }
+      .intro h1 { font-size: clamp(2.65rem, 9.6vw, 3.8rem); }
+      .field { font-size: .63rem; gap: .4rem; letter-spacing: .09em; margin-bottom: .65rem; }
+      .field::before { width: .85rem; flex-shrink: 0; }
+      .portrait { grid-column: 2; grid-row: 1; width: clamp(5rem, 22vw, 7.5rem); aspect-ratio: .92; }
+      .portrait img { width: 73%; border-width: 2px; }
+      .intro-text, .actions { grid-column: 1 / -1; }
+      .intro-text { margin: .25rem 0; }
+      .home-columns { grid-template-columns: 1fr; padding: 1.9rem 0; gap: 1.9rem; }
+      .side { border-left: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); }
+      .side section + section { margin-top: 1.6rem; }
+      .home-logos { column-gap: 1.4rem; }
+      .archive { padding-left: 1.65rem; }
+      .archive > li { padding-left: .15rem; }
+      .paper-abstract { padding: .8rem; }
+      .team-group { grid-template-columns: 1fr; gap: .6rem; }
+      .family-photos { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .shell { width: 100%; }
+      body { background: white; }
+      .masthead, .actions, .skip-link { display: none; }
+      .intro, .page { padding-top: 0; }
+      .archive > li { break-inside: avoid; }
+    }
+  </style>
+  <noscript>
+    <style>
+      .abstract-toggle { display: none; }
+      .paper-abstract[hidden] { display: block !important; }
+    </style>
+  </noscript>
+  <!-- EXISTING_HEAD_SCRIPTS -->
+</head>
+<body>
+  <a class="skip-link" href="#main" target="_self">Skip to content</a>
+  <header class="masthead">
+    <div class="shell">
+      <a class="identity" href="#home" target="_self">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+          <path d="M4 21 13 5l13 6 2 15-15-5-9 0Zm9-16v16l13-10" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <g fill="currentColor"><circle cx="4" cy="21" r="2.6"/><circle cx="13" cy="5" r="2.6"/><circle cx="26" cy="11" r="2.6"/><circle cx="28" cy="26" r="2.6"/></g>
+          <circle cx="13" cy="21" r="2.8" fill="#a66d27"/>
+        </svg>
+        Arnold Filtser
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home" target="_self" aria-current="page">Home</a>
+        <a href="#publications" target="_self">Publications</a>
+        <a href="#video" target="_self">Video</a>
+        <a href="#team" target="_self">Team</a>
+        <a href="#personal" target="_self">Personal</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section id="home" aria-labelledby="home-title">
+      <div class="intro">
+        <div class="intro-copy">
+          <div class="intro-title">
+            <p class="field">Theoretical computer science</p>
+            <h1 id="home-title">Arnold Filtser</h1>
+          </div>
+          <p class="intro-text">I am a professor in the <a href="https://cs.biu.ac.il/">Department of Computer Science and Artificial Intelligence</a> at <a href="https://www.biu.ac.il/en">Bar-Ilan University</a>.</p>
+          <div class="actions">
+            <a class="primary" href="#publications" target="_self">Publications
+              <svg viewBox="0 0 16 16" class="arrow" aria-hidden="true"><path d="M2 8h11m-5-5 5 5-5 5"/></svg>
+            </a>
+            <a class="secondary" href="#contact" target="_self">Contact
+              <svg viewBox="0 0 16 16" class="arrow" aria-hidden="true"><path d="M8 2v11m-5-5 5 5 5-5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg viewBox="0 0 360 310" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <g stroke="#80967e" stroke-width="1"><path d="m-14 185 55-93 74 30 44-98 76-46M-14 185l129-63M41 92 6-15m218 349 49-80 58-68 51 26m-51-26-30-89 83-42m-111 199 99 23M301 97l-32-53"/></g>
+            <g fill="#71866e"><circle cx="41" cy="92" r="3"/><circle cx="115" cy="122" r="2.5"/><circle cx="159" cy="24" r="2.5"/><circle cx="331" cy="186" r="3"/><circle cx="301" cy="97" r="2.5"/><circle cx="269" cy="44" r="2.5"/></g>
+            <circle cx="273" cy="254" r="3.4" fill="#a66d27"/>
+          </svg>
+          <img src="./profile5-small.jpg" width="678" height="829" alt="Arnold Filtser">
+        </div>
+      </div>
+      <div class="home-columns">
+        <div class="prose">
+          <section aria-labelledby="research-title">
+            <h2 id="research-title">Research</h2>
+            <p>My research stands at the exciting intersection of algorithms, geometry, and graph theory. Broadly speaking, my work focuses on summarization of geometric data. That is, ways to organize data of geometric nature in more manageable forms that could be utilized for algorithmic design.</p>
+            <p>Some key words: low-distortion metric embeddings, stochastic decompositions, spanners, approximation algorithms, streaming algorithms, online algorithms, and computational geometry.</p>
+          </section>
+          <section aria-labelledby="background-title">
+            <h2 id="background-title">Background</h2>
+            <p>Prior to joining Bar-Ilan, I was a postdoc at the <a href="https://www.cs.columbia.edu/">Computer Science Department</a> at Columbia University, hosted by <a href="http://www.mit.edu/~andoni/">Alex Andoni</a>. The postdoc was part of the <a href="https://www.simonsfoundation.org/mathematics-physical-sciences/algorithms-and-geometry/">Simons Collaboration on Algorithms and Geometry</a>.</p>
+            <p>I did my PhD at the <a href="http://www.cs.bgu.ac.il/">Computer Science Department</a> at Ben-Gurion University of the Negev. I was fortunate to be advised by <a href="http://www.cs.bgu.ac.il/~neimano/">Ofer Neiman</a> and <a href="http://www.wisdom.weizmann.ac.il/~robi/">Robert Krauthgamer</a>.</p>
+          </section>
+          <section aria-labelledby="seminars-title">
+            <h2 id="seminars-title">Seminars &amp; workshops</h2>
+            <p>Check out our <a href="https://theory.cs.biu.ac.il/">Bar-Ilan Theory seminar</a>!</p>
+            <p>Check out our <a href="https://focs2022.eecs.berkeley.edu/program.html">FOCS 2022</a> workshop “<a href="https://hackmd.io/@3S70qBUwTR6_CErLY2dm4A/SJfp46KGi">Advances on Metric Embeddings</a>” I co-organized with <a href="https://hunglvosu.github.io/">Hung Le</a>. There are video recordings of all the talks!</p>
+          </section>
+        </div>
+        <aside class="side" aria-label="Contact and opportunities">
+          <section aria-labelledby="contact">
+            <h2 id="contact" tabindex="-1">Contact</h2>
+            <address>
+              <dl>
+                <dt>Email</dt><dd>arnold.filtser at biu dot ac dot il</dd>
+                <dt>Office</dt><dd>Bar-Ilan University<br>Building 503, room 307</dd>
+              </dl>
+            </address>
+          </section>
+          <section aria-labelledby="students-title">
+            <h2 id="students-title">Prospective students</h2>
+            <p>I am recruiting excellent graduate students to our <a href="#team" target="_self">research group</a>. If you are interested, don't hesitate to shoot me an email!</p>
+          </section>
+        </aside>
+      </div>
+      <section class="funding" aria-labelledby="funding-title">
+        <h2 id="funding-title">Funding</h2>
+        <p>I am grateful to the <a href="https://erc.europa.eu/">European Research Council (ERC)</a> and the <a href="https://www.isf.org.il/">Israel Science Foundation (ISF)</a> for funding my research.</p>
+        <!-- EXISTING_LOGOS -->
+      </section>
+    </section>
+    <section id="publications" class="page" aria-labelledby="publications-title">
+      <div class="page-head">
+        <h1 id="publications-title">Publications</h1>
+        <div class="resources"><a href="https://dblp.org/pid/135/4993.html">DBLP</a><a href="https://scholar.google.com/citations?hl=en&amp;user=ugWBYxsAAAAJ">Google Scholar</a></div>
+      </div>
+      <!-- EXISTING_PAPERS -->
+      <section class="theses">
+        <h2>Theses</h2>
+        <!-- EXISTING_THESES -->
+      </section>
+    </section>
+    <section id="video" class="page" aria-labelledby="video-title">
+      <div class="page-head"><h1 id="video-title">Video</h1></div>
+      <p class="page-intro">This page includes several talks regarding my research papers.</p>
+      <!-- EXISTING_VIDEOS -->
+    </section>
+    <section id="team" class="page" aria-labelledby="team-title">
+      <div class="page-head"><h1 id="team-title">Team</h1></div>
+      <div class="page-intro">
+        <p>I am recruiting excellent graduate students to our research group. If you are interested, don't hesitate to shoot me an <a href="#contact" target="_self">email</a>!</p>
+        <p>Current and past members:</p>
+      </div>
+      <!-- EXISTING_TEAM -->
+    </section>
+    <section id="personal" class="page" aria-labelledby="personal-title">
+      <div class="page-head"><h1 id="personal-title">Personal</h1></div>
+      <p class="page-intro">I am married to <a href="https://omrit.filtser.com/">Omrit Filtser</a> (who is also in theory!), and father of Naama, Hadass, Ehud Emmanuel, and Boaz Lazer.</p>
+      <div class="family-photos">
+        <img src="./Family26-small.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="Family, 2026">
+        <img src="./family4-small.jpg" width="946" height="1419" loading="lazy" decoding="async" alt="Family photo">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <span>Arnold Filtser · Bar-Ilan University</span>
+      <span>Last updated <time datetime="2026-12-08">8 December 2026</time></span>
+    </div>
+  </footer>
+  <script>
+    // All sections remain readable if scripting is unavailable.
+    const pages = Array.from(document.querySelectorAll('main > section'));
+    const navLinks = Array.from(document.querySelectorAll('.nav a'));
+    const legacySections = { tab2: 'video', tab3: 'publications', tab4: 'team', tab5: 'personal' };
+    const main = document.getElementById('main');
+
+    function showLocation(moveFocus) {
+      const hash = location.hash.slice(1);
+      const id = Object.hasOwn(legacySections, hash) ? legacySections[hash] : hash;
+      const target = document.getElementById(id);
+      const page = target?.closest('main > section') || pages[0];
+      pages.forEach(section => { section.hidden = section !== page; });
+      navLinks.forEach(link => {
+        if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (target && target !== page && page.contains(target)) {
+        target.scrollIntoView({ block: 'start' });
+        if (moveFocus) target.focus({ preventScroll: true });
+      } else {
+        window.scrollTo(0, 0);
+        if (moveFocus) main.focus({ preventScroll: true });
+      }
+    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('hashchange', () => showLocation(true));
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[target="_self"][href^="#"]');
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.hash === '#main') {
+        main.focus();
+        return;
+      }
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showLocation(true);
+    });
+    showLocation(false);
+  </script>
+  <!-- EXISTING_ABSTRACT_SCRIPT -->
+</body>
+</html>

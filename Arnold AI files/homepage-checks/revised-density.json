@@ -1,0 +1,114 @@
+{
+  "320": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        135,
+        114,
+        156,
+        156,
+        177
+      ],
+      "mean": 148,
+      "visible": 4,
+      "full": 4
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        153,
+        111,
+        69,
+        153,
+        132
+      ],
+      "mean": 124,
+      "visible": 5,
+      "full": 4
+    }
+  },
+  "390": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        114,
+        114,
+        114,
+        135,
+        135
+      ],
+      "mean": 123,
+      "visible": 6,
+      "full": 5
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        132,
+        90,
+        69,
+        111,
+        111
+      ],
+      "mean": 103,
+      "visible": 6,
+      "full": 5
+    }
+  },
+  "768": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        90,
+        69,
+        69,
+        90,
+        90
+      ],
+      "mean": 82,
+      "visible": 10,
+      "full": 9
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        69,
+        69,
+        48,
+        69,
+        69
+      ],
+      "mean": 65,
+      "visible": 12,
+      "full": 11
+    }
+  },
+  "1440": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        69,
+        69,
+        69,
+        90,
+        90
+      ],
+      "mean": 78,
+      "visible": 10,
+      "full": 9
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        48,
+        48,
+        48,
+        69,
+        48
+      ],
+      "mean": 53,
+      "visible": 13,
+      "full": 12
+    }
+  }
+}

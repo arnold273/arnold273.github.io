@@ -1,0 +1,114 @@
+{
+  "320": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        234,
+        206,
+        231,
+        258,
+        283
+      ],
+      "mean": 242,
+      "visible": 3,
+      "full": 2
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        279,
+        173,
+        122,
+        251,
+        226
+      ],
+      "mean": 210,
+      "visible": 2,
+      "full": 1
+    }
+  },
+  "390": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        207,
+        179,
+        206,
+        231,
+        256
+      ],
+      "mean": 216,
+      "visible": 3,
+      "full": 2
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        227,
+        148,
+        122,
+        174,
+        199
+      ],
+      "mean": 174,
+      "visible": 4,
+      "full": 3
+    }
+  },
+  "768": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        154,
+        127,
+        154,
+        179,
+        179
+      ],
+      "mean": 159,
+      "visible": 6,
+      "full": 5
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        149,
+        122,
+        97,
+        122,
+        122
+      ],
+      "mean": 122,
+      "visible": 6,
+      "full": 5
+    }
+  },
+  "1440": {
+    "publications": {
+      "count": 55,
+      "firstFive": [
+        166,
+        133,
+        133,
+        191,
+        191
+      ],
+      "mean": 163,
+      "visible": 5,
+      "full": 4
+    },
+    "video": {
+      "count": 18,
+      "firstFive": [
+        135,
+        103,
+        103,
+        128,
+        128
+      ],
+      "mean": 119,
+      "visible": 6,
+      "full": 5
+    }
+  }
+}
